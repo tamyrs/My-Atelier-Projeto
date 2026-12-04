@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 032046c02d6852f41969de4df3c3e02d
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - btnFlores: {instanceID: 0}
+  - btnEstrelas: {instanceID: 0}
+  - btnLua: {instanceID: 0}
+  - previewLanterna: {instanceID: 0}
+  - estampaFlores: {instanceID: 0}
+  - estampaEstrelas: {instanceID: 0}
+  - estampaLua: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
