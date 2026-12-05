@@ -236,6 +236,18 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    /// <summary>Volta ao ateliê sem trocar o pedido atual.</summary>
+    public void ReturnToCurrentOrder()
+    {
+        if (currentOrder == null || currentState != GameState.Customization)
+        {
+            Debug.LogWarning("[Festival of Lights] Não é possível voltar ao ateliê sem um pedido em personalização.");
+            return;
+        }
+        currentState = GameState.Atelier;
+        onStateChanged?.Invoke(currentState);
+    }
+
     private void CheckFestivalUnlocked()
     {
         if (ordersCompleted >= targetOrders && coins >= targetCoins)

@@ -1,5 +1,6 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class ControleHUD : MonoBehaviour
 {
@@ -7,6 +8,9 @@ public class ControleHUD : MonoBehaviour
     public TMP_Text textoProgressoPedidos;
     public GameObject cartaoPedido;
     private GameManager gerenciador;
+    private int saldoAnterior;
+    private Vector3 escalaMoedas;
+    private Coroutine animacaoMoedas;
 
     private void OnEnable()
     {
@@ -19,6 +23,9 @@ public class ControleHUD : MonoBehaviour
 
         gerenciador.onProgressChanged += AtualizarHUD;
         gerenciador.onStateChanged += AoMudarEstado;
+        escalaMoedas = textoMoedas.transform.localScale;
+        saldoAnterior = gerenciador.coins;
+        cartaoPedido.SetActive(false);
         AtualizarHUD(gerenciador.coins, gerenciador.ordersCompleted);
     }
 
@@ -28,6 +35,12 @@ public class ControleHUD : MonoBehaviour
         {
             gerenciador.onProgressChanged -= AtualizarHUD;
             gerenciador.onStateChanged -= AoMudarEstado;
+        }
+        if (animacaoMoedas != null)
+        {
+            StopCoroutine(animacaoMoedas);
+            animacaoMoedas = null;
+            textoMoedas.transform.localScale = escalaMoedas;
         }
     }
 
@@ -49,9 +62,30 @@ public class ControleHUD : MonoBehaviour
 
     private void AtualizarHUD(int moedas, int pedidos)
     {
+        if (moedas > saldoAnterior)
+        {
+            if (animacaoMoedas != null) StopCoroutine(animacaoMoedas);
+            animacaoMoedas = StartCoroutine(AnimarMoedas());
+        }
+        saldoAnterior = moedas;
         textoMoedas.text = moedas + " moedas";
 
         textoProgressoPedidos.text =
             "Pedidos: " + pedidos + "/" + GameManager.Instance.targetOrders;
+    }
+
+    private IEnumerator AnimarMoedas()
+    {
+        float tempo = 0f;
+        const float duracao = 0.35f;
+        while (tempo < duracao)
+        {
+            tempo += Time.unscaledDeltaTime;
+            float intensidade = Mathf.Sin(Mathf.Clamp01(tempo / duracao) * Mathf.PI);
+            textoMoedas.transform.localScale = escalaMoedas * (1f + 0.2f * intensidade);
+            yield return null;
+        }
+        textoMoedas.transform.localScale = escalaMoedas;
+        animacaoMoedas = null;
     }
 }

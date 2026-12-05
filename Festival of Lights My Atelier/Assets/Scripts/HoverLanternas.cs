@@ -34,6 +34,14 @@ public class HoverLanternas : MonoBehaviour,
         painelOpcoes.SetActive(abertoPorClique);
     }
 
+    private void OnDisable()
+    {
+        abertoPorClique = false;
+        mouseNoBotao = false;
+        mouseNoPainel = false;
+        if (painelOpcoes != null) painelOpcoes.SetActive(false);
+    }
+
     public void OnPointerEnter(PointerEventData eventData)
     {
         mouseNoBotao = true;

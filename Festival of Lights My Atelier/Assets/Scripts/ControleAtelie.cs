@@ -2,11 +2,14 @@ using System;
 using FestivalOfLights;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>Exibe o pedido atual do cliente no ateliê.</summary>
 public class ControleAtelie : MonoBehaviour
 {
     public TextMeshProUGUI textoPedido;
+    public Image imagemCliente;
+    public Sprite[] expressoesCliente;
 
     private GameManager gerenciador;
 
@@ -35,6 +38,8 @@ public class ControleAtelie : MonoBehaviour
         textoPedido.text = $"{pedido.customerName} quer:\n" +
             $"{TraduzirFormato(pedido.format)} • {TraduzirCor(pedido.color)} • {TraduzirEstampa(pedido.pattern)}\n" +
             $"+{pedido.rewardCoins} moedas";
+        if (imagemCliente != null && expressoesCliente != null && expressoesCliente.Length > 0)
+            imagemCliente.sprite = expressoesCliente[gerenciador.currentOrderIndex % expressoesCliente.Length];
     }
 
     private static string TraduzirFormato(LanternFormat formato)

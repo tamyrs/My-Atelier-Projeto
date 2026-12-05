@@ -69,6 +69,19 @@ public class ControleEntrega : MonoBehaviour
         GameManager.Instance.EnterCustomization();
     }
 
+    public void VoltarParaAtelie()
+    {
+        if (GameManager.Instance == null || GameManager.Instance.currentOrder == null ||
+            GameManager.Instance.currentState != GameState.Customization)
+        {
+            Debug.LogError("[Festival] Não há pedido em personalização para retornar ao ateliê.", this);
+            return;
+        }
+        painelBancada.SetActive(false);
+        painelAtelie.SetActive(true);
+        GameManager.Instance.ReturnToCurrentOrder();
+    }
+
     // Ligado ao botão "Entregar" da bancada
     public void Entregar()
     {

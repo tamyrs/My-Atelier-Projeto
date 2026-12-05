@@ -60,7 +60,7 @@ public static class ConfigurarHUD
         imagemHUD.enabled = false;
         foreach (Graphic grafico in hud.GetComponentsInChildren<Graphic>(true))
         {
-            if (grafico.transform == botao.transform || grafico.transform.IsChildOf(botao.transform))
+            if (grafico.GetComponentInParent<Button>(true) != null)
                 continue;
             Undo.RecordObject(grafico, "Ajustar interação do HUD");
             grafico.raycastTarget = false;

@@ -33,6 +33,12 @@ public static class MontarAtelie
         if (canvas == null) { Erro("Não encontrei o objeto Canvas. Abra a cena do jogo."); return; }
         Transform atelie = canvas.transform.Find("Painel_Atelie");
         if (atelie == null) { Erro("Não encontrei Canvas/Painel_Atelie."); return; }
+        if (atelie.Find(GrupoGerado) != null || atelie.Find("btnIrBancada") != null ||
+            atelie.GetComponent<ControleAtelie>() != null)
+        {
+            Erro("O ateliê já possui elementos configurados. Nada foi alterado para preservar seus ajustes.");
+            return;
+        }
 
         ControleEntrega entrega = Object.FindFirstObjectByType<ControleEntrega>(FindObjectsInactive.Include);
         if (entrega == null) { Erro("Não encontrei ControleEntrega. Rode primeiro Festival > Montar tela de resultado."); return; }
@@ -56,12 +62,6 @@ public static class MontarAtelie
         Undo.IncrementCurrentGroup();
         int grupoUndo = Undo.GetCurrentGroup();
         Undo.SetCurrentGroupName("Montar ateliê");
-
-        // Só o grupo desta ferramenta e o botão de bancada são recriados.
-        Transform grupoAntigo = atelie.Find(GrupoGerado);
-        if (grupoAntigo != null) Undo.DestroyObjectImmediate(grupoAntigo.gameObject);
-        Transform botaoAntigo = atelie.Find("btnIrBancada");
-        if (botaoAntigo != null) Undo.DestroyObjectImmediate(botaoAntigo.gameObject);
 
         GameObject grupo = new GameObject(GrupoGerado, typeof(RectTransform));
         Undo.RegisterCreatedObjectUndo(grupo, "Criar elementos do ateliê");

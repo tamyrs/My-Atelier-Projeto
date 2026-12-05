@@ -19,12 +19,11 @@ public static class MontarFestival
         if (canvas == null) { Erro("Não encontrei o Canvas."); return; }
         Transform festival = canvas.transform.Find("Painel_Festival");
         Transform menu = canvas.transform.Find("Painel_MenuInicial");
-        Transform instrucoes = canvas.transform.Find("Painel_Instrucoes");
         Transform atelie = canvas.transform.Find("Painel_Atelie");
         Transform bancada = canvas.transform.Find("Painel_Bancada");
         Transform resultado = canvas.transform.Find("Painel_Resultado");
         Transform hud = canvas.transform.Find("Painel_HUD_Superior");
-        if (festival == null || menu == null || instrucoes == null || atelie == null ||
+        if (festival == null || menu == null || atelie == null ||
             bancada == null || resultado == null || hud == null)
         {
             Erro("Faltam painéis no Canvas.");
@@ -32,6 +31,7 @@ public static class MontarFestival
         }
         MenuInicial menuInicial = menu.GetComponent<MenuInicial>();
         if (menuInicial == null) { Erro("Não encontrei o MenuInicial."); return; }
+        if (menuInicial.painelInstrucoes == null) { Erro("O painel de instruções não está configurado no MenuInicial."); return; }
         if (festival.childCount != 0 || festival.GetComponent<ControleFestival>() != null)
         {
             Erro("O Painel_Festival já possui conteúdo. Nada foi alterado para preservar seus ajustes.");
@@ -53,7 +53,6 @@ public static class MontarFestival
 
         Undo.RecordObject(menuInicial, "Conectar painéis ao menu");
         menuInicial.painelMenu = menu.gameObject;
-        menuInicial.painelInstrucoes = instrucoes.gameObject;
         menuInicial.painelAtelie = atelie.gameObject;
         menuInicial.painelBancada = bancada.gameObject;
         menuInicial.painelResultado = resultado.gameObject;

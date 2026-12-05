@@ -17,14 +17,13 @@ using TMPro;
 ///   4. Salve a cena (Ctrl+S).
 ///
 /// O que ela faz:
-///   - Cria (ou recria) o Painel_Resultado dentro do Canvas, com moldura, gato,
+///   - Cria o Painel_Resultado dentro do Canvas, com moldura, gato,
 ///     faixa de feedback, texto de moedas e botão Continuar.
 ///   - Cria o objeto ControleEntrega e preenche todos os campos dele.
 ///   - Liga o botão Entregar (btnEntregar) -> ControleEntrega.Entregar
 ///     e o botão Continuar -> ControleEntrega.Continuar.
 ///
-/// Pode rodar de novo quantas vezes quiser: ela apaga o painel antigo e monta outro.
-/// Tudo pode ser desfeito com Ctrl+Z.
+/// Se já houver uma tela de resultado ou controle, preserva a configuração existente.
 /// </summary>
 public static class MontarTelaResultado
 {
@@ -45,6 +44,12 @@ public static class MontarTelaResultado
         Transform atelie   = canvas.transform.Find("Painel_Atelie");
         Transform festival = canvas.transform.Find("Painel_Festival");
         if (bancada == null) { Erro("Não encontrei Canvas/Painel_Bancada."); return; }
+        if (canvas.transform.Find("Painel_Resultado") != null ||
+            Object.FindFirstObjectByType<ControleEntrega>(FindObjectsInactive.Include) != null)
+        {
+            Erro("Já existe uma tela de resultado ou controle de entrega. Nada foi alterado.");
+            return;
+        }
 
         // Se o botão Entregar ainda não existe na bancada, cria um.
         Transform btnEntregarT = bancada.Find("btnEntregar");
@@ -58,15 +63,11 @@ public static class MontarTelaResultado
         }
 
         // ---------- Carregar sprites ----------
-        Sprite moldura          = CarregarSprite("IMG_3333.PNG");
+        Sprite moldura          = CarregarSprite("IMG_3333.PNG", true);
         Sprite gatoFeliz        = CarregarSprite("gato_feliz.png");
         Sprite gatoSurpreso     = CarregarSprite("gato_surpreso.png");
         Sprite feedbackCorreto  = CarregarSprite("feedback_correto.png");
         Sprite feedbackIncorreto= CarregarSprite("feedback_incorreto.png");
-
-        // ---------- Apagar versão antiga ----------
-        Transform antigo = canvas.transform.Find("Painel_Resultado");
-        if (antigo != null) Undo.DestroyObjectImmediate(antigo.gameObject);
 
         // ---------- Painel escuro de fundo (tela inteira) ----------
         GameObject painel = CriarImagem("Painel_Resultado", canvas.transform, null, new Color(0, 0, 0, 0.6f));
@@ -143,7 +144,6 @@ public static class MontarTelaResultado
         if (btnEntregar != null)
         {
             Undo.RecordObject(btnEntregar, "Ligar Entregar");
-            LimparListeners(btnEntregar.onClick);
             UnityEventTools.AddPersistentListener(btnEntregar.onClick, new UnityAction(ce.Entregar));
             EditorUtility.SetDirty(btnEntregar);
         }
@@ -179,7 +179,7 @@ public static class MontarTelaResultado
         if (ce == null) { Erro("Rode primeiro: Festival > Montar tela de resultado."); return; }
 
         Transform antigo = atelie.Find("btnIrBancada");
-        if (antigo != null) Undo.DestroyObjectImmediate(antigo.gameObject);
+        if (antigo != null) { Erro("O botão de bancada já existe. Nada foi alterado."); return; }
 
         GameObject go = CriarImagem("btnIrBancada", atelie, CarregarSprite("botao_bancada.png"), Color.white);
         Posicionar(go, 0, -380, 320, 95);
@@ -223,20 +223,19 @@ public static class MontarTelaResultado
         rt.offsetMax = Vector2.zero;
     }
 
-    static Sprite CarregarSprite(string arquivo)
+    static Sprite CarregarSprite(string arquivo, bool maiorSprite = false)
     {
+        Sprite maior = null;
         foreach (var obj in AssetDatabase.LoadAllAssetsAtPath(PastaSprites + arquivo))
         {
-            if (obj is Sprite s) return s;
+            if (!(obj is Sprite sprite)) continue;
+            if (!maiorSprite) return sprite;
+            if (maior == null || sprite.rect.width * sprite.rect.height > maior.rect.width * maior.rect.height)
+                maior = sprite;
         }
+        if (maior != null) return maior;
         Debug.LogWarning("[Festival] Sprite não encontrado: " + PastaSprites + arquivo);
         return null;
-    }
-
-    static void LimparListeners(UnityEventBase evento)
-    {
-        for (int i = evento.GetPersistentEventCount() - 1; i >= 0; i--)
-            UnityEventTools.RemovePersistentListener(evento, i);
     }
 
     static void Erro(string msg)
