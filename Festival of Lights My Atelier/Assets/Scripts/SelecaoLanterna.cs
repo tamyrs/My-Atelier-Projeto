@@ -21,6 +21,25 @@ public class SelecaoLanterna : MonoBehaviour
         btnRedondo.onClick.AddListener(SelecionarRedondo);
         btnCilindrico.onClick.AddListener(SelecionarCilindrico);
         btnQuadrado.onClick.AddListener(SelecionarQuadrado);
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[Festival] GameManager não encontrado na seleção de formato.", this);
+            return;
+        }
+        GameManager.Instance.onNewOrder += LimparSelecao;
+        LimparSelecao(GameManager.Instance.currentOrder);
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.onNewOrder -= LimparSelecao;
+    }
+
+    void LimparSelecao(LanternOrder pedido)
+    {
+        formatoSelecionado = "";
+        AtualizarDestaque();
     }
 
     void SelecionarRedondo()

@@ -72,6 +72,20 @@ public class ControleEntrega : MonoBehaviour
     // Ligado ao botão "Entregar" da bancada
     public void Entregar()
     {
+        if (GameManager.Instance == null || GameManager.Instance.currentOrder == null)
+        {
+            Debug.LogError("[Festival] Não há pedido disponível para entregar.", this);
+            return;
+        }
+        if (!GameManager.Instance.HasCompleteSelection)
+        {
+            ultimaEntregaCorreta = false;
+            painelResultado.SetActive(true);
+            if (imagemResultado != null) imagemResultado.sprite = spriteIncorreto;
+            if (imagemGato != null) imagemGato.sprite = gatoSurpreso;
+            textoResultado.text = "Escolha o formato, a cor e a estampa antes de entregar.";
+            return;
+        }
         GameManager.Instance.DeliverOrder();
     }
 

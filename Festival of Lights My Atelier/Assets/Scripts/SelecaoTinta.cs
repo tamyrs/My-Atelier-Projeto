@@ -25,6 +25,25 @@ public class SelecaoTinta : MonoBehaviour
         btnAzul.onClick.AddListener(SelecionarAzul);
         btnVerde.onClick.AddListener(SelecionarVerde);
         btnRosa.onClick.AddListener(SelecionarRosa);
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[Festival] GameManager não encontrado na seleção de tinta.", this);
+            return;
+        }
+        GameManager.Instance.onNewOrder += LimparSelecao;
+        LimparSelecao(GameManager.Instance.currentOrder);
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.onNewOrder -= LimparSelecao;
+    }
+
+    void LimparSelecao(LanternOrder pedido)
+    {
+        tintaSelecionada = "";
+        AtualizarDestaque();
     }
 
     

@@ -37,6 +37,10 @@ public class GameManager : MonoBehaviour
     public LanternFormat selectedFormat;
     public LanternColor selectedColor;
     public LanternPattern selectedPattern;
+    public bool hasSelectedFormat { get; private set; }
+    public bool hasSelectedColor { get; private set; }
+    public bool hasSelectedPattern { get; private set; }
+    public bool HasCompleteSelection => hasSelectedFormat && hasSelectedColor && hasSelectedPattern;
 
     // Callbacks para a UI se inscrever (observador simples, sem depender de prefabs ainda)
     public Action<GameState> onStateChanged;
@@ -72,7 +76,11 @@ public class GameManager : MonoBehaviour
         coins = 0;
         ordersCompleted = 0;
         currentOrderIndex = -1;
+        currentOrder = null;
         orderCursor = 0;
+        hasSelectedFormat = false;
+        hasSelectedColor = false;
+        hasSelectedPattern = false;
         selectedFormat = LanternFormat.Round;
         selectedColor = LanternColor.Red;
         selectedPattern = LanternPattern.Flowers;
@@ -122,6 +130,9 @@ public class GameManager : MonoBehaviour
         selectedFormat = LanternFormat.Round;
         selectedColor = LanternColor.Red;
         selectedPattern = LanternPattern.Flowers;
+        hasSelectedFormat = false;
+        hasSelectedColor = false;
+        hasSelectedPattern = false;
 
         currentState = GameState.Atelier;
         onStateChanged?.Invoke(currentState);
@@ -147,6 +158,7 @@ public class GameManager : MonoBehaviour
     public void SelectFormat(LanternFormat format)
     {
         selectedFormat = format;
+        hasSelectedFormat = true;
         Debug.Log($"[Festival of Lights] Formato selecionado: {format}");
     }
 
@@ -156,6 +168,7 @@ public class GameManager : MonoBehaviour
     public void SelectColor(LanternColor color)
     {
         selectedColor = color;
+        hasSelectedColor = true;
         Debug.Log($"[Festival of Lights] Cor selecionada: {color}");
     }
 
@@ -165,6 +178,7 @@ public class GameManager : MonoBehaviour
     public void SelectPattern(LanternPattern pattern)
     {
         selectedPattern = pattern;
+        hasSelectedPattern = true;
         Debug.Log($"[Festival of Lights] Estampa selecionada: {pattern}");
     }
 
@@ -174,7 +188,11 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void DeliverOrder()
     {
-        if (currentOrder == null) return;
+        if (currentOrder == null || !HasCompleteSelection || currentState != GameState.Customization)
+        {
+            Debug.LogWarning("[Festival of Lights] Escolha formato, cor e estampa na bancada antes de entregar.");
+            return;
+        }
 
         bool correct =
             selectedFormat == currentOrder.format &&

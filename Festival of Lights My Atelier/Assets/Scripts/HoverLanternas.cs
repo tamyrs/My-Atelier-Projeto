@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 using System.Collections;
 
 public class HoverLanternas : MonoBehaviour,
@@ -10,6 +11,28 @@ public class HoverLanternas : MonoBehaviour,
 
     private bool mouseNoBotao;
     private bool mouseNoPainel;
+    private bool abertoPorClique;
+
+    private void Start()
+    {
+        if (painelOpcoes == null)
+        {
+            Debug.LogError("[Festival] Painel de opções não configurado.", this);
+            return;
+        }
+        painelOpcoes.SetActive(false);
+        foreach (Button botao in GetComponentsInChildren<Button>(true))
+        {
+            if (!botao.transform.IsChildOf(painelOpcoes.transform))
+                botao.onClick.AddListener(AlternarPorClique);
+        }
+    }
+
+    private void AlternarPorClique()
+    {
+        abertoPorClique = !abertoPorClique;
+        painelOpcoes.SetActive(abertoPorClique);
+    }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -38,7 +61,7 @@ public class HoverLanternas : MonoBehaviour,
     {
         yield return null;
 
-        if (!mouseNoBotao && !mouseNoPainel)
+        if (!abertoPorClique && !mouseNoBotao && !mouseNoPainel)
         {
             painelOpcoes.SetActive(false);
         }

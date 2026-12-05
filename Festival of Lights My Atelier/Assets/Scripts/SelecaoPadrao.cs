@@ -25,6 +25,25 @@ public class SelecaoPadrao : MonoBehaviour
         btnFlores.onClick.AddListener(SelecionarFlores);
         btnEstrelas.onClick.AddListener(SelecionarEstrelas);
         btnLua.onClick.AddListener(SelecionarLua);
+        if (GameManager.Instance == null)
+        {
+            Debug.LogError("[Festival] GameManager não encontrado na seleção de estampa.", this);
+            return;
+        }
+        GameManager.Instance.onNewOrder += LimparSelecao;
+        LimparSelecao(GameManager.Instance.currentOrder);
+    }
+
+    void OnDestroy()
+    {
+        if (GameManager.Instance != null)
+            GameManager.Instance.onNewOrder -= LimparSelecao;
+    }
+
+    void LimparSelecao(LanternOrder pedido)
+    {
+        padraoSelecionado = "";
+        AtualizarDestaque();
     }
 
     void SelecionarFlores()
