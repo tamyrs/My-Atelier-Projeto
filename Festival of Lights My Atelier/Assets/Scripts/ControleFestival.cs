@@ -13,7 +13,9 @@ public class ControleFestival : MonoBehaviour
             Debug.LogError("[Festival] Configure o GameManager e o texto de progresso do festival.", this);
             return;
         }
-        textoProgresso.text = $"{GameManager.Instance.ordersCompleted} pedidos concluídos\n" +
-            $"{GameManager.Instance.coins} moedas conquistadas";
+        textoProgresso.text = $"{GameManager.Instance.ordersCompleted} pedidos • {GameManager.Instance.coins} moedas\n" +
+            (GameManager.Instance.coins >= GameManager.Instance.targetCoins
+                ? $"Meta de {GameManager.Instance.targetCoins} moedas alcançada! Parabéns!"
+                : "Você iluminou a vila!");
     }
 }

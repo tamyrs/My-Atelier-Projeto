@@ -21,8 +21,8 @@ public class GameManager : MonoBehaviour
     [Tooltip("Quantidade de pedidos concluídos necessária para desbloquear o festival.")]
     public int targetOrders = 10;
 
-    [Tooltip("Quantidade de moedas acumuladas necessária para desbloquear o festival.")]
-    public int targetCoins = 200;
+    [Tooltip("Meta opcional de moedas para uma mensagem especial no festival.")]
+    public int targetCoins = 280;
 
     [Header("Estado atual")]
     public GameState currentState = GameState.Menu;
@@ -41,15 +41,19 @@ public class GameManager : MonoBehaviour
     public bool hasSelectedColor { get; private set; }
     public bool hasSelectedPattern { get; private set; }
     public bool HasCompleteSelection => hasSelectedFormat && hasSelectedColor && hasSelectedPattern;
+    public int lastDeliveryBonus { get; private set; }
 
     // Callbacks para a UI se inscrever (observador simples, sem depender de prefabs ainda)
     public Action<GameState> onStateChanged;
     public Action<int, int> onProgressChanged;   // (moedas, pedidos concluídos)
     public Action<LanternOrder> onNewOrder;
+    public Action onSelectionChanged;
     public Action<bool, int> onDeliveryResult;   // (acerto, moedas ganhas)
     public Action onFestivalUnlocked;
 
     private int orderCursor = 0; // índice no OrderDatabase
+    private readonly List<int> ordemPedidos = new List<int>();
+    private bool houveErroNoPedido;
 
     private void Awake()
     {
@@ -78,6 +82,17 @@ public class GameManager : MonoBehaviour
         currentOrderIndex = -1;
         currentOrder = null;
         orderCursor = 0;
+        ordemPedidos.Clear();
+        for (int i = 0; i < OrderDatabase.Orders.Count; i++) ordemPedidos.Add(i);
+        for (int i = ordemPedidos.Count - 1; i > 0; i--)
+        {
+            int sorteado = UnityEngine.Random.Range(0, i + 1);
+            int anterior = ordemPedidos[i];
+            ordemPedidos[i] = ordemPedidos[sorteado];
+            ordemPedidos[sorteado] = anterior;
+        }
+        houveErroNoPedido = false;
+        lastDeliveryBonus = 0;
         hasSelectedFormat = false;
         hasSelectedColor = false;
         hasSelectedPattern = false;
@@ -87,6 +102,7 @@ public class GameManager : MonoBehaviour
         currentState = GameState.Menu;
         onStateChanged?.Invoke(currentState);
         onProgressChanged?.Invoke(coins, ordersCompleted);
+        onSelectionChanged?.Invoke();
         Debug.Log("[Festival of Lights] Progresso reiniciado. Estado: Menu");
     }
 
@@ -115,16 +131,18 @@ public class GameManager : MonoBehaviour
     /// </summary>
     public void GiveNextOrder()
     {
-        if (orderCursor >= OrderDatabase.Orders.Count)
+        if (orderCursor >= ordemPedidos.Count)
         {
             // Não há mais pedidos na base; em um jogo completo, geraríamos mais.
             Debug.Log("[Festival of Lights] Sem mais pedidos na base de dados.");
             return;
         }
 
-        currentOrder = OrderDatabase.Orders[orderCursor];
-        currentOrderIndex = orderCursor;
+        currentOrderIndex = ordemPedidos[orderCursor];
+        currentOrder = OrderDatabase.Orders[currentOrderIndex];
         orderCursor++;
+        houveErroNoPedido = false;
+        lastDeliveryBonus = 0;
 
         // Redefine personalização para o padrão ao iniciar um novo pedido
         selectedFormat = LanternFormat.Round;
@@ -133,6 +151,7 @@ public class GameManager : MonoBehaviour
         hasSelectedFormat = false;
         hasSelectedColor = false;
         hasSelectedPattern = false;
+        onSelectionChanged?.Invoke();
 
         currentState = GameState.Atelier;
         onStateChanged?.Invoke(currentState);
@@ -159,6 +178,7 @@ public class GameManager : MonoBehaviour
     {
         selectedFormat = format;
         hasSelectedFormat = true;
+        onSelectionChanged?.Invoke();
         Debug.Log($"[Festival of Lights] Formato selecionado: {format}");
     }
 
@@ -169,6 +189,7 @@ public class GameManager : MonoBehaviour
     {
         selectedColor = color;
         hasSelectedColor = true;
+        onSelectionChanged?.Invoke();
         Debug.Log($"[Festival of Lights] Cor selecionada: {color}");
     }
 
@@ -179,6 +200,7 @@ public class GameManager : MonoBehaviour
     {
         selectedPattern = pattern;
         hasSelectedPattern = true;
+        onSelectionChanged?.Invoke();
         Debug.Log($"[Festival of Lights] Estampa selecionada: {pattern}");
     }
 
@@ -201,20 +223,24 @@ public class GameManager : MonoBehaviour
 
         if (correct)
         {
+            lastDeliveryBonus = houveErroNoPedido ? 0 : 5;
+            int recompensa = currentOrder.rewardCoins + lastDeliveryBonus;
             ordersCompleted++;
-            coins += currentOrder.rewardCoins;
+            coins += recompensa;
             currentState = GameState.Delivery;
             onStateChanged?.Invoke(currentState);
-            onDeliveryResult?.Invoke(true, currentOrder.rewardCoins);
+            onDeliveryResult?.Invoke(true, recompensa);
             onProgressChanged?.Invoke(coins, ordersCompleted);
 
-            Debug.Log($"[Festival of Lights] Pedido correto! +{currentOrder.rewardCoins} moedas. " +
+            Debug.Log($"[Festival of Lights] Pedido correto! +{recompensa} moedas. " +
                       $"Progresso: {ordersCompleted}/{targetOrders} pedidos, {coins}/{targetCoins} moedas.");
 
             CheckFestivalUnlocked();
         }
         else
         {
+            houveErroNoPedido = true;
+            lastDeliveryBonus = 0;
             currentState = GameState.Delivery;
             onStateChanged?.Invoke(currentState);
             onDeliveryResult?.Invoke(false, 0);
@@ -250,7 +276,7 @@ public class GameManager : MonoBehaviour
 
     private void CheckFestivalUnlocked()
     {
-        if (ordersCompleted >= targetOrders && coins >= targetCoins)
+        if (ordersCompleted >= targetOrders)
         {
             currentState = GameState.FestivalFinal;
             onStateChanged?.Invoke(currentState);

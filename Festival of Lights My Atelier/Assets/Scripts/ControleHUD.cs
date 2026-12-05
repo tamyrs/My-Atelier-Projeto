@@ -186,7 +186,7 @@ public class ControleHUD : MonoBehaviour
             animacaoMoedas = StartCoroutine(AnimarMoedas());
         }
         saldoAnterior = moedas;
-        textoMoedas.text = moedas + " moedas";
+        textoMoedas.text = moedas + "/" + gerenciador.targetCoins + " moedas";
 
         textoProgressoPedidos.text =
             "Pedidos: " + pedidos + "/" + GameManager.Instance.targetOrders;

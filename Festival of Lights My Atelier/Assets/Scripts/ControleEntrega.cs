@@ -32,6 +32,8 @@ public class ControleEntrega : MonoBehaviour
     public Image imagemGato;           // opcional: gato_feliz / gato_surpreso
     public TMP_Text textoResultado;
     public TMP_Text avisoMoedas;
+    public Button botaoEntregar;
+    public TMP_Text textoFaltando;
     private Coroutine animacaoAviso;
 
     [Header("Sprites")]
@@ -51,6 +53,8 @@ public class ControleEntrega : MonoBehaviour
         }
 
         GameManager.Instance.onDeliveryResult += MostrarResultado;
+        GameManager.Instance.onSelectionChanged += AtualizarBotaoEntrega;
+        AtualizarBotaoEntrega();
 
         if (painelResultado != null) painelResultado.SetActive(false);
         if (painelFestival != null) painelFestival.SetActive(false);
@@ -61,6 +65,7 @@ public class ControleEntrega : MonoBehaviour
         if (GameManager.Instance != null)
         {
             GameManager.Instance.onDeliveryResult -= MostrarResultado;
+            GameManager.Instance.onSelectionChanged -= AtualizarBotaoEntrega;
         }
     }
 
@@ -118,6 +123,8 @@ public class ControleEntrega : MonoBehaviour
             if (imagemResultado != null) imagemResultado.sprite = spriteCorreto;
             if (imagemGato != null) imagemGato.sprite = gatoFeliz;
             textoResultado.text = "Pedido correto!\n+" + moedasGanhas + " moedas";
+            if (GameManager.Instance.lastDeliveryBonus > 0)
+                textoResultado.text += " (inclui +5 por acertar de primeira)";
             if (avisoMoedas != null)
             {
                 if (animacaoAviso != null) StopCoroutine(animacaoAviso);
@@ -129,8 +136,29 @@ public class ControleEntrega : MonoBehaviour
         {
             if (imagemResultado != null) imagemResultado.sprite = spriteIncorreto;
             if (imagemGato != null) imagemGato.sprite = gatoSurpreso;
-            textoResultado.text = "Ops! Algo não confere.\nConfira formato, cor e estampa.";
+            var pedido = GameManager.Instance.currentOrder;
+            var divergencias = new System.Collections.Generic.List<string>();
+            if (GameManager.Instance.selectedFormat != pedido.format) divergencias.Add("formato");
+            if (GameManager.Instance.selectedColor != pedido.color) divergencias.Add("cor");
+            if (GameManager.Instance.selectedPattern != pedido.pattern) divergencias.Add("estampa");
+            textoResultado.text = "Ops! Não confere:\n" + string.Join(", ", divergencias) + ".";
         }
+    }
+
+    private void AtualizarBotaoEntrega()
+    {
+        if (botaoEntregar == null || textoFaltando == null)
+        {
+            Debug.LogError("[Festival] Configure o botão Entregar e a indicação das escolhas faltantes.", this);
+            return;
+        }
+        GameManager gerenciador = GameManager.Instance;
+        botaoEntregar.interactable = gerenciador.currentOrder != null && gerenciador.HasCompleteSelection;
+        var faltando = new System.Collections.Generic.List<string>();
+        if (!gerenciador.hasSelectedFormat) faltando.Add("formato");
+        if (!gerenciador.hasSelectedColor) faltando.Add("cor");
+        if (!gerenciador.hasSelectedPattern) faltando.Add("estampa");
+        textoFaltando.text = faltando.Count == 0 ? "" : "Falta escolher: " + string.Join(", ", faltando);
     }
 
     private IEnumerator MostrarAvisoMoedas(int moedas)

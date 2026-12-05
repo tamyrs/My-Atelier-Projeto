@@ -8,7 +8,9 @@ Um jogo 2D acolhedor em que o jogador administra um ateliê de lanternas para o 
 2. Leia o pedido do cliente no ateliê e clique em **Ir para Bancada**.
 3. Escolha formato, cor e estampa. Use **Ver Pedido** para consultar o cartão.
 4. Clique em **Entregar**. Se o pedido estiver errado, continue para corrigi-lo; se estiver correto, receba moedas e avance.
-5. Conclua 10 pedidos e acumule pelo menos 200 moedas para chegar ao festival.
+5. Conclua os 10 pedidos para chegar ao festival. A meta opcional é alcançar 280 moedas.
+
+Acertar um pedido na primeira tentativa rende 5 moedas extras. Se errar, você pode corrigir o pedido e receber sua recompensa normal. Os pedidos aparecem em ordem sorteada, sem repetição.
 
 É possível voltar da bancada ao ateliê sem trocar o pedido. A lanterna no canto abre o HUD; nele, **Menu inicial** pede confirmação antes de reiniciar o progresso. No festival, **Jogar novamente** inicia outra partida.
 
@@ -26,7 +28,7 @@ As alterações feitas pelos menus abaixo precisam ser aplicadas e salvas na cen
 2. Execute **Festival > Configurar cartão de pedido** e **Festival > Configurar bancada**.
 3. Execute **Festival > Montar festival**; depois, **Festival > Configurar navegação** e **Festival > Configurar acabamento**.
 4. Execute **Festival > Redesenhar HUD** e depois **Festival > Configurar áudio**, sempre fora do Play Mode. O menu de áudio pode ser executado novamente para conectar novos botões e arquivos sem duplicar os controles.
-5. Execute **Festival > Configurar animação dos botões**, confira as posições e referências no Inspector e salve a cena. Botões criados durante a partida também recebem animação automaticamente.
+5. Execute **Festival > Configurar animação dos botões** e **Festival > Configurar jogabilidade**, confira as posições e referências no Inspector e salve a cena. Botões criados durante a partida também recebem animação automaticamente.
 
 As ferramentas de montagem do ateliê e do resultado recusam substituir elementos existentes. Se um painel já estiver configurado, preserve-o e ajuste-o diretamente na Unity.
 
