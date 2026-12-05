@@ -12,7 +12,7 @@ Um jogo 2D acolhedor em que o jogador administra um ateliê de lanternas para o 
 
 Acertar um pedido na primeira tentativa rende 5 moedas extras. Se errar, você pode corrigir o pedido e receber sua recompensa normal. Os pedidos aparecem em ordem sorteada, sem repetição.
 
-É possível voltar da bancada ao ateliê sem trocar o pedido. A lanterna no canto abre o HUD; nele, **Menu inicial** pede confirmação antes de reiniciar o progresso. No festival, **Jogar novamente** inicia outra partida.
+É possível voltar da bancada ao ateliê sem trocar o pedido. Use **Pausa** ou a tecla **Esc** para abrir o menu; **Menu inicial** pede confirmação antes de reiniciar o progresso. No festival, **Jogar novamente** inicia outra partida.
 
 ## Projeto Unity
 
@@ -28,11 +28,13 @@ As alterações feitas pelos menus abaixo precisam ser aplicadas e salvas na cen
 2. Execute **Festival > Configurar cartão de pedido** e **Festival > Configurar bancada**.
 3. Execute **Festival > Montar festival**; depois, **Festival > Configurar navegação** e **Festival > Configurar acabamento**.
 4. Execute **Festival > Redesenhar HUD** e depois **Festival > Configurar áudio**, sempre fora do Play Mode. O menu de áudio pode ser executado novamente para conectar novos botões e arquivos sem duplicar os controles.
-5. Execute **Festival > Configurar animação dos botões** e **Festival > Configurar jogabilidade**, confira as posições e referências no Inspector e salve a cena. Botões criados durante a partida também recebem animação automaticamente.
+5. Execute **Festival > Configurar animação dos botões**, **Festival > Configurar jogabilidade** e **Festival > Reorganizar interface**. Confira as posições e referências no Inspector e salve a cena. Botões criados durante a partida também recebem animação automaticamente.
 
 As ferramentas de montagem do ateliê e do resultado recusam substituir elementos existentes. Se um painel já estiver configurado, preserve-o e ajuste-o diretamente na Unity.
 
-A faixa CC0 **Bluebonnet** é usada em loop enquanto `Assets/Audio/Musica/559832__migfus20__cute-music.mp3` não estiver disponível. Ao fornecer a música originalmente solicitada, execute **Festival > Configurar áudio** novamente. Música e efeitos têm controles e volumes separados no menu inicial e no HUD; as preferências são salvas localmente. Veja [CREDITOS.md](CREDITOS.md) para as fontes e licenças.
+Para ajustar a bancada reorganizada, use **Festival > Ajustar detalhes da interface** e **Festival > Alinhar opções da bancada**, fora do Play Mode. Essas ferramentas reposicionam os elementos existentes; confira o resultado e salve a cena.
+
+A faixa CC0 **Bluebonnet** é usada em loop enquanto `Assets/Audio/Musica/559832__migfus20__cute-music.mp3` não estiver disponível. Ao fornecer a música originalmente solicitada, execute **Festival > Configurar áudio** novamente. Música e efeitos têm controles e volumes separados no painel de configurações, acessível pelo menu inicial ou pela pausa; as preferências são salvas localmente. Veja [CREDITOS.md](CREDITOS.md) para as fontes e licenças.
 
 ## Verificação pendente na Unity
 

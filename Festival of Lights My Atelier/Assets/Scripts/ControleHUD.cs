@@ -12,6 +12,7 @@ public class ControleHUD : MonoBehaviour
     public GameObject fundoClique;
     public GameObject confirmacaoMenu;
     public MenuInicial menuInicial;
+    public bool controleDeJanelasExterno;
     private GameManager gerenciador;
     private int saldoAnterior;
     private Vector3 escalaMoedas;
@@ -143,6 +144,7 @@ public class ControleHUD : MonoBehaviour
 
     private void Update()
     {
+        if (controleDeJanelasExterno) return;
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame &&
             (menuAberto || (cartaoPedido != null && cartaoPedido.activeSelf) ||
              (confirmacaoMenu != null && confirmacaoMenu.activeSelf)))

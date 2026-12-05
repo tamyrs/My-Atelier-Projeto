@@ -47,6 +47,8 @@ public class SomBotaoAudio : MonoBehaviour, IPointerEnterHandler
             Object alvo = botao.onClick.GetPersistentTarget(i);
             string metodo = botao.onClick.GetPersistentMethodName(i);
             if ((alvo is ControleEntrega && metodo == nameof(ControleEntrega.Entregar)) ||
+                (alvo is ControleInterface && (metodo == nameof(ControleInterface.AbrirPausa) ||
+                    metodo == nameof(ControleInterface.AbrirPedido) || metodo == nameof(ControleInterface.FecharJanela))) ||
                 (alvo is ControleEntrega && metodo == nameof(ControleEntrega.Continuar) &&
                     GameManager.Instance != null && GameManager.Instance.currentState != GameState.Customization) ||
                 (alvo is MenuInicial && (metodo == nameof(MenuInicial.Jogar) || metodo == nameof(MenuInicial.JogarNovamente))) ||

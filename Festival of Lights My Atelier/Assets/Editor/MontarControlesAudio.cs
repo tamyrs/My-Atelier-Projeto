@@ -11,6 +11,10 @@ public static class MontarControlesAudio
 {
     public static bool Configurar(ControleHUD hud, MenuInicial menu)
     {
+        ControleInterface interfaceUI = Object.FindFirstObjectByType<ControleInterface>(FindObjectsInactive.Include);
+        if (interfaceUI != null && interfaceUI.janelaConfiguracoes != null &&
+            interfaceUI.janelaConfiguracoes.GetComponentInChildren<ControlesAudioUI>(true) != null)
+            return true;
         if (hud == null || hud.placaMenu == null || menu == null || menu.painelMenu == null)
         {
             Debug.LogError("[Festival] Execute Redesenhar HUD antes de configurar os controles de áudio.");
