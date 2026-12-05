@@ -1,0 +1,15 @@
+# Arquivos gerados localmente pelo Unity e pelos editores.
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Uu]ser[Ss]ettings/
+.vs/
+*.csproj
+*.sln
+*.slnx
+*.user
+*.pidb
+*.pdb
