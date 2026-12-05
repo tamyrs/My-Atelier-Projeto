@@ -5,29 +5,46 @@ public class ControleHUD : MonoBehaviour
 {
     public TMP_Text textoMoedas;
     public TMP_Text textoProgressoPedidos;
+    public GameObject cartaoPedido;
+    private GameManager gerenciador;
 
-    private void Start()
+    private void OnEnable()
     {
-        if (GameManager.Instance == null)
+        gerenciador = GameManager.Instance;
+        if (gerenciador == null || textoMoedas == null || textoProgressoPedidos == null || cartaoPedido == null)
         {
-            Debug.LogError("GameManager não encontrado!");
+            Debug.LogError("[Festival] Configure o GameManager, os textos e o cartão do HUD.", this);
             return;
         }
 
-        GameManager.Instance.onProgressChanged += AtualizarHUD;
-
-        AtualizarHUD(
-            GameManager.Instance.coins,
-            GameManager.Instance.ordersCompleted
-        );
+        gerenciador.onProgressChanged += AtualizarHUD;
+        gerenciador.onStateChanged += AoMudarEstado;
+        AtualizarHUD(gerenciador.coins, gerenciador.ordersCompleted);
     }
 
-    private void OnDestroy()
+    private void OnDisable()
     {
-        if (GameManager.Instance != null)
+        if (gerenciador != null)
         {
-            GameManager.Instance.onProgressChanged -= AtualizarHUD;
+            gerenciador.onProgressChanged -= AtualizarHUD;
+            gerenciador.onStateChanged -= AoMudarEstado;
         }
+    }
+
+    public void AlternarCartao()
+    {
+        if (cartaoPedido == null)
+        {
+            Debug.LogError("[Festival] Cartão do pedido não configurado no HUD.", this);
+            return;
+        }
+        cartaoPedido.SetActive(!cartaoPedido.activeSelf);
+    }
+
+    private void AoMudarEstado(GameState estado)
+    {
+        if (estado == GameState.Menu || estado == GameState.FestivalFinal)
+            gameObject.SetActive(false);
     }
 
     private void AtualizarHUD(int moedas, int pedidos)
