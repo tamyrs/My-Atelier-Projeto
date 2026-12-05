@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using FestivalOfLights;
 
 public class SelecaoPadrao : MonoBehaviour
 {
@@ -30,6 +31,7 @@ public class SelecaoPadrao : MonoBehaviour
     {
         padraoSelecionado = "Flores";
         previewLanterna.AtualizarEstampa(estampaFlores);
+        GameManager.Instance.SelectPattern(LanternPattern.Flowers);
         AtualizarDestaque();
     }
 
@@ -37,6 +39,7 @@ public class SelecaoPadrao : MonoBehaviour
     {
         padraoSelecionado = "Estrelas";
         previewLanterna.AtualizarEstampa(estampaEstrelas);
+        GameManager.Instance.SelectPattern(LanternPattern.Stars);
         AtualizarDestaque();
     }
 
@@ -44,6 +47,7 @@ public class SelecaoPadrao : MonoBehaviour
     {
         padraoSelecionado = "Lua";
         previewLanterna.AtualizarEstampa(estampaLua);
+        GameManager.Instance.SelectPattern(LanternPattern.Moon);
         AtualizarDestaque();
     }
 

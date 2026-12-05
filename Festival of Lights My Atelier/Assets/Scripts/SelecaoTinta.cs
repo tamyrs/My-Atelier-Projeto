@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using FestivalOfLights;
 
 public class SelecaoTinta : MonoBehaviour
 {
@@ -32,6 +33,7 @@ void SelecionarVermelho()
     tintaSelecionada = "Vermelho";
     AtualizarDestaque();
     preview.AtualizarCor(Color.red);
+    GameManager.Instance.SelectColor(LanternColor.Red);
 }
 
 void SelecionarAmarelo()
@@ -39,6 +41,7 @@ void SelecionarAmarelo()
     tintaSelecionada = "Amarelo";
     AtualizarDestaque();
     preview.AtualizarCor(Color.yellow);
+    GameManager.Instance.SelectColor(LanternColor.Yellow);
 }
 
 void SelecionarAzul()
@@ -46,6 +49,7 @@ void SelecionarAzul()
     tintaSelecionada = "Azul";
     AtualizarDestaque();
     preview.AtualizarCor(Color.blue);
+    GameManager.Instance.SelectColor(LanternColor.Blue);
 }
 
 void SelecionarVerde()
@@ -53,6 +57,7 @@ void SelecionarVerde()
     tintaSelecionada = "Verde";
     AtualizarDestaque();
     preview.AtualizarCor(Color.green);
+    GameManager.Instance.SelectColor(LanternColor.Green);
 }
 
 void SelecionarRosa()
@@ -60,6 +65,7 @@ void SelecionarRosa()
     tintaSelecionada = "Rosa";
     AtualizarDestaque();
     preview.AtualizarCor(new Color(1f, 0.4f, 0.7f));
+    GameManager.Instance.SelectColor(LanternColor.Pink);
 }
 
 

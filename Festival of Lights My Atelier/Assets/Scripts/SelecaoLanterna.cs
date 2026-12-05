@@ -1,6 +1,7 @@
 
 using UnityEngine;
 using UnityEngine.UI;
+using FestivalOfLights;
 
 public class SelecaoLanterna : MonoBehaviour
 {
@@ -27,6 +28,7 @@ public class SelecaoLanterna : MonoBehaviour
         formatoSelecionado = "Redondo";
         AtualizarDestaque();
         preview.AtualizarFormato("Redondo");
+        GameManager.Instance.SelectFormat(LanternFormat.Round);
     }
 
     void SelecionarCilindrico()
@@ -34,6 +36,7 @@ public class SelecaoLanterna : MonoBehaviour
         formatoSelecionado = "Cilindrico";
         AtualizarDestaque();
         preview.AtualizarFormato("Cilindrico");
+        GameManager.Instance.SelectFormat(LanternFormat.Cylinder);
     }
 
     void SelecionarQuadrado()
@@ -41,6 +44,7 @@ public class SelecaoLanterna : MonoBehaviour
         formatoSelecionado = "Quadrado";
         AtualizarDestaque();
         preview.AtualizarFormato("Quadrado");
+        GameManager.Instance.SelectFormat(LanternFormat.Square);
     }
 
     void AtualizarDestaque()
