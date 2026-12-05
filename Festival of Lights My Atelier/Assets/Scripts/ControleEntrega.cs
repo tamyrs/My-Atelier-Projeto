@@ -61,6 +61,14 @@ public class ControleEntrega : MonoBehaviour
         }
     }
 
+    // Ligado ao botão "Ir para Bancada" do ateliê
+    public void IrParaBancada()
+    {
+        painelAtelie.SetActive(false);
+        painelBancada.SetActive(true);
+        GameManager.Instance.EnterCustomization();
+    }
+
     // Ligado ao botão "Entregar" da bancada
     public void Entregar()
     {

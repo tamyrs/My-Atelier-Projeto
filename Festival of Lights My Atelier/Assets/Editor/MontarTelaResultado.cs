@@ -46,8 +46,16 @@ public static class MontarTelaResultado
         Transform festival = canvas.transform.Find("Painel_Festival");
         if (bancada == null) { Erro("Não encontrei Canvas/Painel_Bancada."); return; }
 
+        // Se o botão Entregar ainda não existe na bancada, cria um.
         Transform btnEntregarT = bancada.Find("btnEntregar");
-        if (btnEntregarT == null) { Erro("Não encontrei o btnEntregar dentro do Painel_Bancada."); return; }
+        if (btnEntregarT == null)
+        {
+            GameObject goEntregar = CriarImagem("btnEntregar", bancada, CarregarSprite("botao_entregar.png"), Color.white);
+            Posicionar(goEntregar, 0, -380, 275, 82);
+            goEntregar.GetComponent<Image>().preserveAspect = true;
+            goEntregar.AddComponent<Button>();
+            btnEntregarT = goEntregar.transform;
+        }
 
         // ---------- Carregar sprites ----------
         Sprite moldura          = CarregarSprite("IMG_3333.PNG");
@@ -147,6 +155,41 @@ public static class MontarTelaResultado
         EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
         Selection.activeGameObject = painel;
         Debug.Log("[Festival] Tela de resultado montada e botões ligados! Salve a cena com Ctrl+S.");
+    }
+
+    /// <summary>
+    /// Cria no Painel_Atelie o botão "Ir para Bancada" (sprite botao_bancada)
+    /// e liga ele em ControleEntrega.IrParaBancada.
+    /// Rode DEPOIS de "Montar tela de resultado".
+    /// </summary>
+    [MenuItem("Festival/Criar botão Ir para Bancada")]
+    public static void CriarBotaoBancada()
+    {
+        Canvas canvas = null;
+        foreach (var c in Object.FindObjectsByType<Canvas>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (c.name == "Canvas") { canvas = c; break; }
+        }
+        if (canvas == null) { Erro("Não encontrei o objeto 'Canvas' na cena. Abra a SampleScene."); return; }
+
+        Transform atelie = canvas.transform.Find("Painel_Atelie");
+        if (atelie == null) { Erro("Não encontrei Canvas/Painel_Atelie."); return; }
+
+        ControleEntrega ce = Object.FindFirstObjectByType<ControleEntrega>(FindObjectsInactive.Include);
+        if (ce == null) { Erro("Rode primeiro: Festival > Montar tela de resultado."); return; }
+
+        Transform antigo = atelie.Find("btnIrBancada");
+        if (antigo != null) Undo.DestroyObjectImmediate(antigo.gameObject);
+
+        GameObject go = CriarImagem("btnIrBancada", atelie, CarregarSprite("botao_bancada.png"), Color.white);
+        Posicionar(go, 0, -380, 320, 95);
+        go.GetComponent<Image>().preserveAspect = true;
+        var btn = go.AddComponent<Button>();
+        UnityEventTools.AddPersistentListener(btn.onClick, new UnityAction(ce.IrParaBancada));
+
+        EditorSceneManager.MarkSceneDirty(canvas.gameObject.scene);
+        Selection.activeGameObject = go;
+        Debug.Log("[Festival] Botão 'Ir para Bancada' criado no ateliê! Salve a cena com Ctrl+S.");
     }
 
     // ================= Funções auxiliares =================
