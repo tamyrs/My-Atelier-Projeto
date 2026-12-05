@@ -10,7 +10,7 @@ Um jogo 2D acolhedor em que o jogador administra um ateliê de lanternas para o 
 4. Clique em **Entregar**. Se o pedido estiver errado, continue para corrigi-lo; se estiver correto, receba moedas e avance.
 5. Conclua 10 pedidos e acumule pelo menos 200 moedas para chegar ao festival.
 
-É possível voltar da bancada ao ateliê sem trocar o pedido. O botão **Menu** reinicia a partida; no festival, **Jogar novamente** inicia outra.
+É possível voltar da bancada ao ateliê sem trocar o pedido. A lanterna no canto abre o HUD; nele, **Menu inicial** pede confirmação antes de reiniciar o progresso. No festival, **Jogar novamente** inicia outra partida.
 
 ## Projeto Unity
 
@@ -25,10 +25,12 @@ As alterações feitas pelos menus abaixo precisam ser aplicadas e salvas na cen
 1. Abra `SampleScene`, saia do modo Play e execute **Festival > Configurar HUD**.
 2. Execute **Festival > Configurar cartão de pedido** e **Festival > Configurar bancada**.
 3. Execute **Festival > Montar festival**; depois, **Festival > Configurar navegação** e **Festival > Configurar acabamento**.
-4. Execute **Festival > Configurar áudio** por último, para conectar os botões existentes. No objeto `ControleAudio`, atribua as músicas de menu, ateliê e festival e os efeitos de clique, acerto e erro. Os arquivos de áudio ainda precisam ser fornecidos.
-5. Confira as posições e referências no Inspector e salve a cena.
+4. Execute **Festival > Redesenhar HUD** e depois **Festival > Configurar áudio**, sempre fora do Play Mode. O menu de áudio pode ser executado novamente para conectar novos botões e arquivos sem duplicar os controles.
+5. Execute **Festival > Configurar animação dos botões**, confira as posições e referências no Inspector e salve a cena. Botões criados durante a partida também recebem animação automaticamente.
 
 As ferramentas de montagem do ateliê e do resultado recusam substituir elementos existentes. Se um painel já estiver configurado, preserve-o e ajuste-o diretamente na Unity.
+
+A faixa CC0 **Bluebonnet** é usada em loop enquanto `Assets/Audio/Musica/559832__migfus20__cute-music.mp3` não estiver disponível. Ao fornecer a música originalmente solicitada, execute **Festival > Configurar áudio** novamente. Música e efeitos têm controles e volumes separados no menu inicial e no HUD; as preferências são salvas localmente. Veja [CREDITOS.md](CREDITOS.md) para as fontes e licenças.
 
 ## Verificação pendente na Unity
 

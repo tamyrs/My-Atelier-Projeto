@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using System.Collections;
 
 /// <summary>
 /// Sistema de entrega (itens 4 e 5 do README).
@@ -30,6 +31,8 @@ public class ControleEntrega : MonoBehaviour
     public Image imagemResultado;      // mostra feedback_correto / feedback_incorreto
     public Image imagemGato;           // opcional: gato_feliz / gato_surpreso
     public TMP_Text textoResultado;
+    public TMP_Text avisoMoedas;
+    private Coroutine animacaoAviso;
 
     [Header("Sprites")]
     public Sprite spriteCorreto;       // feedback_correto.png
@@ -90,8 +93,11 @@ public class ControleEntrega : MonoBehaviour
             Debug.LogError("[Festival] Não há pedido disponível para entregar.", this);
             return;
         }
+        ControleHUD hud = Object.FindFirstObjectByType<ControleHUD>();
+        if (hud != null) hud.FecharTudo();
         if (!GameManager.Instance.HasCompleteSelection)
         {
+            if (ControleAudio.Instance != null) ControleAudio.Instance.TocarErro();
             ultimaEntregaCorreta = false;
             painelResultado.SetActive(true);
             if (imagemResultado != null) imagemResultado.sprite = spriteIncorreto;
@@ -112,13 +118,28 @@ public class ControleEntrega : MonoBehaviour
             if (imagemResultado != null) imagemResultado.sprite = spriteCorreto;
             if (imagemGato != null) imagemGato.sprite = gatoFeliz;
             textoResultado.text = "Pedido correto!\n+" + moedasGanhas + " moedas";
+            if (avisoMoedas != null)
+            {
+                if (animacaoAviso != null) StopCoroutine(animacaoAviso);
+                animacaoAviso = StartCoroutine(MostrarAvisoMoedas(moedasGanhas));
+            }
         }
+
         else
         {
             if (imagemResultado != null) imagemResultado.sprite = spriteIncorreto;
             if (imagemGato != null) imagemGato.sprite = gatoSurpreso;
             textoResultado.text = "Ops! Algo não confere.\nConfira formato, cor e estampa.";
         }
+    }
+
+    private IEnumerator MostrarAvisoMoedas(int moedas)
+    {
+        avisoMoedas.text = "+" + moedas + " moedas";
+        avisoMoedas.gameObject.SetActive(true);
+        yield return new WaitForSecondsRealtime(2f);
+        avisoMoedas.gameObject.SetActive(false);
+        animacaoAviso = null;
     }
 
     // Ligado ao botão "Continuar" do painel de resultado
